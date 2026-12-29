@@ -49,8 +49,10 @@ trascina il collegamento sulla taskbar.
 | `Ctrl+Shift+G` | Converte il GUID negli appunti (ovunque tu sia) |
 | Doppio clic sull'icona tray | Stessa conversione |
 | Clic destro → Converti GUID | Stessa conversione |
-| Clic destro → Ispeziona JWT | Mostra i claim del JWT negli appunti |
-| Clic destro → Genera QR Code | Mostra il QR Code del testo negli appunti |
+| `Ctrl+Shift+J` | Mostra i claim del JWT negli appunti |
+| Clic destro → Ispeziona JWT | Stessa Form |
+| `Ctrl+Shift+Q` | Mostra il QR Code del testo negli appunti |
+| Clic destro → Genera QR Code | Stessa Form |
 | Clic destro → Esci | Chiude l'app |
 
 Dopo la conversione compare una **notifica toast** con il GUID formattato,

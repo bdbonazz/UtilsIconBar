@@ -32,7 +32,9 @@ partial class TrayApplicationContext : ApplicationContext
 {
     private readonly NotifyIcon _trayIcon;
     private readonly HotkeyManager _hotkeyManager;
-    private const int HOTKEY_ID = 1;
+    private const int HOTKEY_ID_GuidFormatter = 1;
+    private const int HOTKEY_ID_JwtInspector = 2;
+    private const int HOTKEY_ID_QrCodeGenerator = 3;
 
     public TrayApplicationContext()
     {
@@ -46,10 +48,17 @@ partial class TrayApplicationContext : ApplicationContext
         _trayIcon.DoubleClick += (s, e) => ConvertClipboard();
 
         _hotkeyManager = new HotkeyManager();
-        _hotkeyManager.RegisterHotKey(HOTKEY_ID, KeyModifiers.Control | KeyModifiers.Shift, Keys.G);
+        _hotkeyManager.RegisterHotKey(HOTKEY_ID_GuidFormatter, KeyModifiers.Control | KeyModifiers.Shift, Keys.G);
+        _hotkeyManager.RegisterHotKey(HOTKEY_ID_JwtInspector, KeyModifiers.Control | KeyModifiers.Shift, Keys.J);
+        _hotkeyManager.RegisterHotKey(HOTKEY_ID_QrCodeGenerator, KeyModifiers.Control | KeyModifiers.Shift, Keys.Q);
         _hotkeyManager.HotKeyPressed += (s, e) =>
         {
-            if (e.Id == HOTKEY_ID) ConvertClipboard();
+            switch(e.Id)
+            {
+                case HOTKEY_ID_GuidFormatter: ConvertClipboard(); break;
+                case HOTKEY_ID_JwtInspector: InspectJwt(); break;
+                case HOTKEY_ID_QrCodeGenerator: ShowQrCode(); break;
+            }
         };
     }
 
@@ -63,10 +72,10 @@ partial class TrayApplicationContext : ApplicationContext
         };
         convertItem.Click += (s, e) => ConvertClipboard();
 
-        ToolStripMenuItem jwtItem = new("Ispeziona JWT");
+        ToolStripMenuItem jwtItem = new("Ispeziona JWT  (Ctrl+Shift+J)");
         jwtItem.Click += (s, e) => InspectJwt();
 
-        ToolStripMenuItem qrItem = new("Genera QR Code");
+        ToolStripMenuItem qrItem = new("Genera QR Code  (Ctrl+Shift+Q)");
         qrItem.Click += (s, e) => ShowQrCode();
 
         ToolStripMenuItem exitItem = new("Esci");
@@ -200,7 +209,9 @@ partial class TrayApplicationContext : ApplicationContext
 
     private void ExitApp()
     {
-        _hotkeyManager.UnregisterHotKey(HOTKEY_ID);
+        _hotkeyManager.UnregisterHotKey(HOTKEY_ID_GuidFormatter);
+        _hotkeyManager.UnregisterHotKey(HOTKEY_ID_JwtInspector);
+        _hotkeyManager.UnregisterHotKey(HOTKEY_ID_QrCodeGenerator);
         _hotkeyManager.Dispose();
         _trayIcon.Visible = false;
         _trayIcon.Dispose();
